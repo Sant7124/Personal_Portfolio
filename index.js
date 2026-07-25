@@ -474,121 +474,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ------------------------------------------------------
-    // 8. PUBLISHING PIPELINE SIMULATION
-    // ------------------------------------------------------
-    const publishBtn = document.getElementById("publish-site-btn");
-    const publishOverlay = document.getElementById("publish-overlay");
-    const modalLoader = document.getElementById("modal-loader");
-    const modalSuccess = document.getElementById("modal-success");
-    const loaderStatus = document.getElementById("loader-status");
-    const loaderLog = document.getElementById("loader-log");
-    const progressBarFill = document.getElementById("progress-bar-fill");
-    
-    const copyUrlBtn = document.getElementById("copy-url-btn");
-    const liveUrlInput = document.getElementById("live-url-input");
-    const driveUploadBtn = document.getElementById("drive-upload-btn");
-    const driveNotif = document.getElementById("drive-notif");
-    const closePublishModalBtn = document.getElementById("close-publish-modal-btn");
-    const lnShareBtn = document.getElementById("ln-share-btn");
-
-    const buildLogs = [
-        "Scanning workspace directories...",
-        "Assembling raw template modules...",
-        "Extracting local override configs...",
-        "Compiling static CSS dependencies...",
-        "Optimizing profile photos and assets...",
-        "Validating semantic HTML elements...",
-        "Bundling builder scripts into production target...",
-        "Initiating deployment connection with hosting endpoints...",
-        "Configuring custom SSL certification...",
-        "Generating OSINT assessment logs for InAmigos...",
-        "Mapping live URL path node targets...",
-        "Syncing Google Drive assessment hooks..."
-    ];
-
-    publishBtn.addEventListener("click", () => {
-        publishOverlay.classList.remove("hidden");
-        modalLoader.classList.remove("hidden");
-        modalSuccess.classList.add("hidden");
-        
-        let progress = 0;
-        let logIndex = 0;
-        progressBarFill.style.width = "0%";
-
-        const buildInterval = setInterval(() => {
-            progress += Math.floor(Math.random() * 10) + 4;
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(buildInterval);
-                
-                // Switch to success card
-                setTimeout(() => {
-                    modalLoader.classList.add("hidden");
-                    modalSuccess.classList.remove("hidden");
-                }, 400);
-            }
-
-            progressBarFill.style.width = `${progress}%`;
-            
-            // Cycle logs
-            if (progress % 12 === 0 || progress % 15 === 0) {
-                if (logIndex < buildLogs.length) {
-                    loaderLog.innerText = buildLogs[logIndex];
-                    logIndex++;
-                }
-            }
-
-            // Update status title
-            if (progress < 30) {
-                loaderStatus.innerText = "Assembling Code Bundles...";
-            } else if (progress < 60) {
-                loaderStatus.innerText = "Optimizing Media & Styling...";
-            } else if (progress < 90) {
-                loaderStatus.innerText = "Connecting to Edge Servers...";
-            } else {
-                loaderStatus.innerText = "Configuring DNS & Live Links...";
-            }
-        }, 150);
-    });
-
-    closePublishModalBtn.addEventListener("click", () => {
-        publishOverlay.classList.add("hidden");
-        driveNotif.classList.add("hidden");
-    });
-
-    // Copy live site URL to clipboard
-    copyUrlBtn.addEventListener("click", () => {
-        liveUrlInput.select();
-        document.execCommand("copy");
-        copyUrlBtn.innerText = "Copied!";
-        setTimeout(() => {
-            copyUrlBtn.innerText = "Copy";
-        }, 1500);
-    });
-
-    // Google Drive assessment save simulation
-    driveUploadBtn.addEventListener("click", () => {
-        driveUploadBtn.disabled = true;
-        driveUploadBtn.innerText = "Uploading to Drive...";
-        
-        setTimeout(() => {
-            driveUploadBtn.disabled = false;
-            driveUploadBtn.innerText = "Save Link to Google Drive";
-            driveNotif.classList.remove("hidden");
-        }, 1000);
-    });
-
-    // Generate custom LinkedIn draft post link
-    lnShareBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const postText = encodeURIComponent(
-            "Thrilled to share my personal profile portfolio website built using a custom AI Page Builder engine! Check it out here: https://santosh-yadav.antigravity.ai #Portfolio #AIBuilder #InAmigosFoundation #Antigravity"
-        );
-        const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=https://explaino-07.vercel.app&text=${postText}`;
-        window.open(linkedinShareUrl, "_blank");
-    });
-
-    // ------------------------------------------------------
     // 9. 100% WORKING CONTACT FORM (AJAX VIA FORMSUBMIT)
     // ------------------------------------------------------
     const contactForm = document.getElementById("portfolio-contact-form");
@@ -660,4 +545,34 @@ document.addEventListener("DOMContentLoaded", () => {
         clearTimeout(contactAutoDismissTimer);
         contactSuccessOverlay.classList.add("hidden");
     });
+    // ------------------------------------------------------
+    // 8. PUBLISH PORTFOLIO (Real & Working)
+    // ------------------------------------------------------
+    const publishBtn = document.getElementById("publish-site-btn");
+    if (publishBtn) {
+        publishBtn.addEventListener("click", async () => {
+            const liveUrl = "https://sant7124.github.io/Personal_Portfolio/"; // Live URL based on provided GitHub repo
+            const shareData = {
+                title: 'Santosh Yadav | Portfolio',
+                text: 'Check out my new personal portfolio!',
+                url: liveUrl
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    await navigator.clipboard.writeText(liveUrl);
+                    alert("Portfolio live link copied to clipboard! \n\nLink: " + liveUrl);
+                }
+            } catch (err) {
+                console.error("Error sharing: ", err);
+                // Fallback
+                navigator.clipboard.writeText(liveUrl).then(() => {
+                    alert("Link copied: " + liveUrl);
+                });
+            }
+        });
+    }
+
 });
